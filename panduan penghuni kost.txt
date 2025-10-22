@@ -1,0 +1,473 @@
+
+/**
+ * Komponen utama untuk menampilkan ebook panduan kost
+ * Menyediakan navigasi sidebar dan konten utama yang terorganisir
+ */
+import React, { useState } from 'react';
+import { BookOpen, Home, DollarSign, FileText, Users, Phone, Shield, Trash2, Key } from 'lucide-react';
+import { Card, CardContent, CardDescription, CardHeader, CardTitle } from './ui/card';
+import { Button } from './ui/button';
+
+interface Section {
+  id: string;
+  title: string;
+  icon: React.ReactNode;
+  content: React.ReactNode;
+}
+
+const EbookViewer: React.FC = () => {
+  const [activeSection, setActiveSection] = useState('welcome');
+
+  const sections: Section[] = [
+    {
+      id: 'welcome',
+      title: 'Selamat Datang',
+      icon: <Home className="w-5 h-5" />,
+      content: (
+        <div className="space-y-4">
+          <h1 className="text-3xl font-bold text-gray-800">Panduan & Informasi Penghuni Kost</h1>
+          <h2 className="text-2xl font-semibold text-blue-600">Cluster De Mitra</h2>
+          <p className="text-gray-600 leading-relaxed">
+            Selamat datang di Kost Cluster De Mitra. Panduan ini disusun agar setiap penghuni 
+            memahami hak, kewajiban, dan tata tertib selama menempati kamar kost.
+          </p>
+          <div className="bg-blue-50 p-4 rounded-lg border border-blue-200">
+            <p className="font-semibold text-blue-800">📍 Alamat Kost:</p>
+            <p className="text-blue-700">
+              Jl. At. Taufiqiyah, Bulupayung, Krebet, Kec. Bululawang, 
+              Kabupaten Malang, Jawa Timur 65171.
+            </p>
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 'prices',
+      title: 'Harga Sewa',
+      icon: <DollarSign className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">💰 Harga Sewa per Januari 2025</h3>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🏠 Sewa Bulanan</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex justify-between border-b pb-2">
+                    <span>Standart Single</span>
+                    <span className="font-semibold">Rp550.000</span>
+                  </div>
+                  <div className="flex justify-between border-b pb-2">
+                    <span>Standart Double</span>
+                    <span className="font-semibold">Rp700.000</span>
+                  </div>
+                  <div className="flex justify-between border-b pb-2">
+                    <span>Mezzanine Single</span>
+                    <span className="font-semibold">Rp900.000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Mezzanine Double</span>
+                    <span className="font-semibold">Rp1.100.000</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🕒 Sewa Harian</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <div className="space-y-3">
+                  <div className="flex justify-between border-b pb-2">
+                    <span>Standart / orang</span>
+                    <span className="font-semibold">Rp50.000</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span>Mezzanine / orang</span>
+                    <span className="font-semibold">Rp100.000</span>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+
+          <div className="bg-yellow-50 p-4 rounded-lg border border-yellow-200">
+            <ul className="list-disc list-inside space-y-2 text-sm text-yellow-800">
+              <li>Harga berlaku kelipatan sesuai jumlah penghuni</li>
+              <li>Maksimal 2 orang per kamar</li>
+              <li>Durasi sewa dihitung per 24 jam sejak waktu check-in</li>
+            </ul>
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 'payment',
+      title: 'Sistem Pembayaran',
+      icon: <FileText className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">🧾 Sistem Pembayaran</h3>
+          
+          <Card>
+            <CardHeader>
+              <CardTitle>Informasi Pembayaran</CardTitle>
+            </CardHeader>
+            <CardContent className="space-y-4">
+              <div>
+                <p className="font-semibold mb-2">Sewa Bulanan:</p>
+                <p className="text-gray-600">
+                  Pembayaran dihitung 30 hari sejak tanggal pertama menempati kamar, 
+                  dan begitu seterusnya untuk periode berikutnya.
+                </p>
+              </div>
+              
+              <div>
+                <p className="font-semibold mb-2">Sewa Harian:</p>
+                <p className="text-gray-600">
+                  Pembayaran wajib dilunasi di awal atau dengan DP minimal Rp100.000 
+                  sebelum menempati kamar.
+                </p>
+              </div>
+
+              <div className="bg-green-50 p-4 rounded-lg border border-green-200">
+                <p className="font-semibold text-green-800 mb-2">🏦 Rekening Kost Cluster De Mitra</p>
+                <p className="text-green-700">Bank BCA</p>
+                <p className="text-green-700">No. Rekening: 3170889940</p>
+                <p className="text-green-700">A.n. Mochamad Zamroni</p>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )
+    },
+    {
+      id: 'fees',
+      title: 'Biaya Lainnya',
+      icon: <Trash2 className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">Biaya Tambahan</h3>
+          
+          <div className="grid gap-4">
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🗑️ Biaya Kebersihan dan Sampah</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Rp10.000/bulan</p>
+                <p className="text-gray-600">Pembayaran dilakukan bersamaan dengan sewa kamar</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">⚡ Listrik</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Beban Penghuni Kost</p>
+                <p className="text-gray-600">Biaya listrik menjadi tanggung jawab masing-masing penghuni</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">💧 Air</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Beban Pengelola Kost</p>
+                <p className="text-gray-600">Biaya air menjadi tanggung jawab pengelola/pemilik kost</p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">📶 Layanan WiFi</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Rp50.000/bulan</p>
+                <p className="text-gray-600 mb-2">Fasilitas WiFi area dengan spesifikasi:</p>
+                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                  <li>Bisa sambung maksimal 3 device per password</li>
+                  <li>Jangkauan area kost</li>
+                  <li>Pembayaran bersamaan dengan sewa kamar</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">💵 Uang Deposit</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Rp200.000</p>
+                <p className="text-gray-600 mb-2">
+                  Sebagai jaminan atas kerusakan atau kehilangan fasilitas kamar
+                </p>
+                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                  <li>Semua penyewa wajib konfirmasi ke admin kost sebelum keluar/tidak perpanjang sewa</li>
+                  <li>Konfirmasi diperlukan untuk penjadwalan pengecekan kamar</li>
+                  <li>Dana deposit akan dikembalikan setelah pengecekan kamar selesai</li>
+                  <li>Tidak ada kerusakan/kehilangan fasilitas</li>
+                </ul>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="text-lg">🧹 Biaya Pembersihan Saat Keluar</CardTitle>
+              </CardHeader>
+              <CardContent>
+                <p className="text-lg font-semibold text-blue-600">Rp35.000</p>
+                <p className="text-gray-600 mb-2">Meliputi:</p>
+                <ul className="list-disc list-inside text-sm text-gray-600 space-y-1">
+                  <li>Pembersihan kamar & kamar mandi</li>
+                  <li>Pembersihan kasur, bantal, guling</li>
+                  <li>Laundry sprei</li>
+                </ul>
+                <div className="mt-3 p-3 bg-blue-50 rounded-lg">
+                  <p className="text-sm text-blue-700">
+                    Setiap kamar diserahkan kepada penghuni dalam kondisi bersih dan rapi. 
+                    Biaya ini digunakan untuk mendukung kebersihan dan kenyamanan bersama.
+                  </p>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )
+    },
+    {
+      id: 'rules',
+      title: 'Peraturan Kost',
+      icon: <Shield className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">📜 Peraturan & Tata Tertib</h3>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">1</span>
+                  </div>
+                  <div>
+                    <p className="font-semibold">Dilarang menerima tamu lawan jenis di dalam kamar</p>
+                    <p className="text-gray-600 text-sm">Kecuali pasangan suami istri yang sah</p>
+                  </div>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">2</span>
+                  </div>
+                  <p className="font-semibold">Tamu lawan jenis yang bukan pasangan tidak diperbolehkan menginap</p>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">3</span>
+                  </div>
+                  <p className="font-semibold">Dilarang melakukan kegiatan melanggar hukum, norma, atau kesusilaan</p>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">4</span>
+                  </div>
+                  <p className="font-semibold">Kehilangan/kerusakan fasilitas menjadi tanggung jawab penghuni</p>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">5</span>
+                  </div>
+                  <p className="font-semibold">Dilarang membawa hewan peliharaan</p>
+                </div>
+
+                <div className="flex items-start space-x-3">
+                  <div className="w-6 h-6 bg-red-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                    <span className="text-red-600 text-sm font-bold">6</span>
+                  </div>
+                  <p className="font-semibold">Harap menjaga ketenangan, kebersihan, dan kenyamanan</p>
+                </div>
+
+                <div className="bg-red-50 p-4 rounded-lg border border-red-200 mt-4">
+                  <p className="text-red-700 text-sm font-semibold">
+                    ⚠️ Pelanggaran dapat menyebabkan penghuni dikeluarkan secara sepihak 
+                    tanpa pengembalian sisa uang sewa.
+                  </p>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )
+    },
+    {
+      id: 'registration',
+      title: 'Pendaftaran',
+      icon: <Key className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">📝 Pendaftaran Sebagai Penyewa</h3>
+          
+          <Card>
+            <CardContent className="pt-6">
+              <div className="space-y-4">
+                {[
+                  "Memahami dan menaati seluruh peraturan kost",
+                  "Mengisi form perjanjian kontrak sewa",
+                  "Menyerahkan fotokopi/scan KTP atau identitas lain",
+                  "Sewa bulanan: DP minimal Rp200.000",
+                  "Sewa harian: DP minimal Rp100.000 atau lunas",
+                  "Mendapat kunci kamar setelah pembayaran",
+                  "Uang sewa yang telah dibayar tidak dapat dikembalikan"
+                ].map((step, index) => (
+                  <div key={index} className="flex items-start space-x-3">
+                    <div className="w-6 h-6 bg-blue-100 rounded-full flex items-center justify-center flex-shrink-0 mt-1">
+                      <span className="text-blue-600 text-sm font-bold">{index + 1}</span>
+                    </div>
+                    <p className="text-gray-700">{step}</p>
+                  </div>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      )
+    },
+    {
+      id: 'contact',
+      title: 'Kontak',
+      icon: <Phone className="w-5 h-5" />,
+      content: (
+        <div className="space-y-6">
+          <h3 className="text-2xl font-bold text-gray-800">☎️ Kontak Pengelola Kost</h3>
+          
+          <div className="grid md:grid-cols-2 gap-6">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Users className="w-5 h-5" />
+                  <span>Jesika</span>
+                </CardTitle>
+                <CardDescription>Pengelola Kost Cluster De Mitra</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <p className="flex items-center space-x-2">
+                  <span className="font-semibold">📱 WhatsApp:</span>
+                  <span>0822-3263-0129</span>
+                </p>
+                <p className="flex items-center space-x-2">
+                  <span className="font-semibold">🕒 Jam Layanan:</span>
+                  <span>08.00 – 21.00 WIB</span>
+                </p>
+              </CardContent>
+            </Card>
+
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <Users className="w-5 h-5" />
+                  <span>Rony</span>
+                </CardTitle>
+                <CardDescription>Penanggung Jawab Utama Kost</CardDescription>
+              </CardHeader>
+              <CardContent className="space-y-2">
+                <p className="flex items-center space-x-2">
+                  <span className="font-semibold">📱 WhatsApp:</span>
+                  <span>0878-6424-7441</span>
+                </p>
+                <p className="flex items-center space-x-2">
+                  <span className="font-semibold">🕒 Jam Layanan:</span>
+                  <span>08.00 – 21.00 WIB</span>
+                </p>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      )
+    }
+  ];
+
+  const activeContent = sections.find(section => section.id === activeSection)?.content;
+
+  return (
+    <div className="min-h-screen p-4">
+      <div className="max-w-7xl mx-auto">
+        {/* Header */}
+        <div className="text-center mb-8">
+          <div className="flex items-center justify-center space-x-3 mb-4">
+            <BookOpen className="w-8 h-8 text-blue-600" />
+            <h1 className="text-4xl font-bold text-gray-800">E-Book Panduan</h1>
+          </div>
+          <p className="text-gray-600 text-lg">
+            Informasi Lengkap Kost Cluster De Mitra
+          </p>
+        </div>
+
+        <div className="flex flex-col lg:flex-row gap-6">
+          {/* Sidebar Navigation */}
+          <div className="lg:w-64 flex-shrink-0">
+            <Card>
+              <CardHeader>
+                <CardTitle className="flex items-center space-x-2">
+                  <BookOpen className="w-5 h-5" />
+                  <span>Daftar Isi</span>
+                </CardTitle>
+              </CardHeader>
+              <CardContent className="p-0">
+                <nav className="space-y-1">
+                  {sections.map((section) => (
+                    <Button
+                      key={section.id}
+                      variant={activeSection === section.id ? "default" : "ghost"}
+                      className="w-full justify-start space-x-3 rounded-none border-b last:border-b-0"
+                      onClick={() => setActiveSection(section.id)}
+                    >
+                      {section.icon}
+                      <span>{section.title}</span>
+                    </Button>
+                  ))}
+                </nav>
+              </CardContent>
+            </Card>
+          </div>
+
+          {/* Main Content */}
+          <div className="flex-1">
+            <Card className="min-h-[600px]">
+              <CardContent className="p-6">
+                {activeContent}
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+
+        {/* Footer */}
+        <div className="mt-8 text-center">
+          <Card className="bg-gradient-to-r from-blue-50 to-indigo-50">
+            <CardContent className="p-6">
+              <p className="text-gray-700 italic">
+                "Dengan menempati kamar kost di Cluster De Mitra, penghuni dianggap telah membaca 
+                dan menyetujui seluruh ketentuan yang berlaku. Mari saling menjaga kenyamanan 
+                dan kebersihan bersama."
+              </p>
+              <p className="mt-4 font-semibold text-blue-600">
+                🌿 Terima kasih telah menjadi bagian dari keluarga besar Cluster De Mitra Kost
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </div>
+    </div>
+  );
+};
+
+export default EbookViewer;
